@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Package Tracking Portal</title>
+</head>
+<body>
+
+    <h2>Track Your Shipment</h2>
+    
+    <form onsubmit="event.preventDefault(); handleTracking();">
+        <select id="carrier" required>
+            <option value="" disabled selected>Select Courier</option>
+            <option value="fedex">FedEx</option>
+            <option value="ups">UPS</option>
+            <option value="dhl">DHL Express</option>
+            <option value="usps">USPS</option>
+        </select>
+        
+        <input type="text" id="trackingNumber" placeholder="Tracking Number" required>
+        <button type="submit">Track Package</button>
+    </form>
+
+<script>
+function handleTracking() {
+    const carrier = document.getElementById('carrier').value;
+    const trackingNum = encodeURIComponent(document.getElementById('trackingNumber').value.trim());
+    
+    // Your ad network smartlink integrated here
+    const monetizationPartnerURL = "https://www.effectivecpmnetwork.com/afx0hebgwj?key=86b7ab3defa794f00769c256a7ab9308&target=";
+    
+    let officialDestination = "";
+    if (carrier === "fedex") {
+        officialDestination = `https://www.fedex.com/fedextrack/?trknbr=${trackingNum}`;
+    } else if (carrier === "ups") {
+        officialDestination = `https://www.ups.com/track?tracknum=${trackingNum}`;
+    } else if (carrier === "dhl") {
+        officialDestination = `https://www.dhl.com/en/express/tracking.html?AWB=${trackingNum}`;
+    } else if (carrier === "usps") {
+        officialDestination = `https://tools.usps.com/go/TrackConfirmAction?tLabels=${trackingNum}`;
+    }
+    
+    if (officialDestination) {
+        window.location.href = monetizationPartnerURL + encodeURIComponent(officialDestination);
+    }
+}
+</script>
+
+</body>
+</html>
